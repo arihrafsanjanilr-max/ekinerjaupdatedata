@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Kinerja | Peremajaan Data Mandiri</title>
+    <style>
+        /* Dasar & Skema Warna */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #88deff; /* Warna BG sesuai permintaan */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            background-color: #07a2dc; /* Warna Header/Footer sesuai permintaan */
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Container Kartu */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        /* Mockup Logo E-Kinerja */
+        .logo-box {
+            margin-bottom: 20px;
+        }
+        .logo-main {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2c3e92;
+        }
+        .logo-main span {
+            color: #f9b115;
+        }
+        .logo-sub {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #2c3e92;
+            font-weight: bold;
+            margin-top: -5px;
+        }
+
+        /* Notifikasi & Animasi Berkedip */
+        .notif-box {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px dashed #07a2dc;
+            border-radius: 8px;
+        }
+
+        .blink {
+            font-weight: 900;
+            padding: 2px 5px;
+            border-radius: 3px;
+            animation: blink-animation 0.5s infinite;
+        }
+
+        @keyframes blink-animation {
+            0% { background-color: red; color: white; }
+            50% { background-color: white; color: red; border: 1px solid red; }
+            100% { background-color: red; color: white; }
+        }
+
+        /* Daftar Nama */
+        .name-list {
+            text-align: left;
+            background: #f1f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .name-list h4 { margin: 0 0 10px 0; color: #07a2dc; font-size: 14px; }
+        .name-list ol { margin: 0; padding-left: 20px; font-weight: bold; font-size: 13px; }
+
+        /* Form Login */
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #555; }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        input:focus { border-color: #07a2dc; outline: none; }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #07a2dc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background-color: #0588ba; }
+
+        /* Hidden Sections */
+        .hidden { display: none; }
+
+        /* Marquee Footer */
+        marquee { font-weight: bold; letter-spacing: 1px; }
+
+        /* Success Message */
+        .success-card {
+            color: #155724;
+            background-color: #d4edda;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-box">
+        <div class="logo-main">E-<span>KINERJA</span></div>
+        <span class="logo-sub">BADAN KEPEGAWAIAN NEGARA</span>
+    </div>
+</header>
+
+<div class="container">
+    
+    <div id="step1" class="card">
+        <div class="notif-box">
+            Segera lakukan peremajaan data dan hubungi <br>
+            <span class="blink">ARIH RAFSANJANI</span> <br>
+            sebelum account E-Kinerja anda diblokir.
+        </div>
+
+        <div class="name-list">
+            <h4>Daftar Nama Wajib Peremajaan:</h4>
+            <ol>
+                <li>Yosafat Alexander Kebaowolo</li>
+                <li>Ishak Ahmad</li>
+                <li>Maria Sandrayanti Oyan</li>
+                <li>Imelda Rianghepat</li>
+            </ol>
+        </div>
+
+        <p style="font-size: 14px; font-weight: bold;">Silahkan login:</p>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label>NIP / Username (18 Digit Angka)</label>
+                <input type="text" id="nip" maxlength="18" placeholder="Contoh: 198501012010011001" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="pass" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn">LANJUTKAN</button>
+        </form>
+    </div>
+
+    <div id="step2" class="card hidden">
+        <h3 style="color: #07a2dc;">Google Authenticator</h3>
+        <p style="font-size: 14px;">Masukkan 6 digit kode keamanan dari aplikasi <strong>Google Authenticator</strong> Anda untuk memverifikasi identitas.</p>
+        
+        <form id="authForm">
+            <div class="form-group">
+                <input type="text" id="otp" maxlength="6" placeholder="000 000" style="text-align: center; font-size: 24px; letter-spacing: 8px;" required>
+            </div>
+            <button type="submit" class="btn">VERIFIKASI KODE</button>
+        </form>
+    </div>
+
+    <div id="step3" class="card hidden">
+        <div class="success-card">
+            <strong>Selamat anda berhasil login!</strong><br><br>
+            Silahkan melanjutkan proses peremajaan data mandiri melalui <br>
+            <span style="color: #07a2dc; font-size: 1.2em;">ASN-DIGITAL</span>
+        </div>
+        <br>
+        <button class="btn" onclick="window.location.reload()">Selesai</button>
+    </div>
+
+</div>
+
+<footer>
+    <marquee direction="left">Selamat Datang di Arih Rafsanjani Server</marquee>
+</footer>
+
+<script>
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+
+    // Handle Login Step 1
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nipVal = document.getElementById('nip').value;
+        
+        // Validasi: Harus angka (\d) dan jumlahnya harus 18 ({18})
+        const nipPattern = /^\d{18}$/;
+
+        if (nipPattern.test(nipVal)) {
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+        } else {
+            alert("Akses Ditolak! Masukkan User ID berupa 18 digit angka yang valid.");
+        }
+    });
+
+    // Handle Auth Step 2
+    document.getElementById('authForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const otpVal = document.getElementById('otp').value;
+
+        if (otpVal.length === 6 && !isNaN(otpVal)) {
+            step2.classList.add('hidden');
+            step3.classList.remove('hidden');
+        } else {
+            alert("Kode OTP harus 6 digit angka.");
+        }
+    });
+</script>
+
+</body>
+</html>
